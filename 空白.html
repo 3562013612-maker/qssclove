@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>江东洗浴录 - 孙策督洗</title>
+    <style>
+        :root {
+            --bg: #fdf8f3;
+            --card-bg: #fffbf7;
+            --primary: #b5343a;
+            --primary-dark: #8b1a1f;
+            --gold: #c4945a;
+            --gold-light: #e8cfa0;
+            --text: #3e2a1a;
+            --text-light: #6b5040;
+            --text-muted: #9b8475;
+            --hair-color: #5b8ec4;
+            --hair-light: #d0e4f7;
+            --bath-color: #d4815e;
+            --bath-light: #fce4d6;
+            --border: #e8d9c8;
+            --shadow: 0 2px 12px rgba(80, 40, 20, 0.08);
+            --shadow-lg: 0 8px 30px rgba(80, 40, 20, 0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+            --font-cn: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            --font-serif: 'Noto Serif SC', 'STSong', 'SimSun', 'Songti SC', serif;
+            --safe-bottom: env(safe-area-inset-bottom, 16px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-cn);
+            background: var(--bg);
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(180, 53, 58, 0.04) 0%, transparent 70%),
+                radial-gradient(ellipse at 85% 20%, rgba(196, 148, 90, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 15% 60%, rgba(180, 53, 58, 0.03) 0%, transparent 50%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            padding: 16px 16px calc(16px + var(--safe-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* ========== 顶部标题栏 ========== */
+        .header {
+            position: relative;
+            background: linear-gradient(145deg, #b5343a 0%, #9a1f25 30%, #8b1a1f 60%, #7a1218 100%);
+            border-radius: var(--radius);
+            padding: 18px 20px 16px;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(139, 26, 31, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 215, 150, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: -25px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(255, 200, 120, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .header-decoration-top {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            opacity: 0.7;
+            pointer-events: none;
+            color: #f0c78e;
+        }
+        .header-title {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-serif);
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 2px;
+        }
+        .header-subtitle {
+            position: relative;
+            z-index: 1;
+            font-size: 12px;
+            letter-spacing: 2px;
+            opacity: 0.85;
+            color: #f5d8b0;
+            font-family: var(--font-serif);
+        }
+        .header-emblems {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 6px;
+            font-size: 22px;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+        }
+        .header-emblems span {
+            animation: floatEmblem 3s ease-in-out infinite;
+        }
+        .header-emblems span:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .header-emblems span:nth-child(3) {
+            animation-delay: 1s;
+        }
+        @keyframes floatEmblem {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        /* ========== 今日状态卡片 ========== */
+        .today-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .today-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--gold), var(--primary));
+            border-radius: 3px 3px 0 0;
+        }
+        .today-label {
+            font-family: var(--font-serif);
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .today-date-display {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .today-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .btn-wash {
+            flex: 1;
+            max-width: 150px;
+            padding: 14px 10px;
+            border-radius: var(--radius-sm);
+            border: 2px solid transparent;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--font-cn);
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+        .btn-wash:active {
+            transform: scale(0.94);
+        }
+        .btn-hair {
+            background: #fff;
+            border-color: #c8dae9;
+            color: #3d6488;
+        }
+        .btn-hair:hover {
+            background: #f5f9fc;
+        }
+        .btn-hair.done {
+            background: var(--hair-light);
+            border-color: var(--hair-color);
+            color: #2c5270;
+            box-shadow: 0 0 0 4px rgba(91, 142, 196, 0.1);
+        }
+        .btn-hair .icon {
+            font-size: 28px;
+            transition: transform 0.3s;
+        }
+        .btn-hair.done .icon {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-bath {
+            background: #fff;
+            border-color: #e8d0c0;
+            color: #6b3d2a;
+        }
+        .btn-bath:hover {
+            background: #fefaf7;
+        }
+        .btn-bath.done {
+            background: var(--bath-light);
+            border-color: var(--bath-color);
+            color: #4d2a18;
+            box-shadow: 0 0 0 4px rgba(212, 129, 94, 0.1);
+        }
+        .btn-bath .icon {
+            font-size: 28px;
+            transition: transform 0.3s;
+        }
+        .btn-bath.done .icon {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% {
+                transform: scale(0.6);
+                opacity: 0.5;
+            }
+            60% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .btn-status {
+            font-size: 11px;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        /* ========== 孙策台词气泡 ========== */
+        .speech-bubble {
+            background: linear-gradient(135deg, #fff9f0 0%, #fff3e6 100%);
+            border: 1px solid #e8d5c0;
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-family: var(--font-serif);
+            font-size: 13px;
+            color: #5c3d2e;
+            letter-spacing: 1px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 14px;
+            height: 14px;
+            background: #fff9f0;
+            border-right: 1px solid #e8d5c0;
+            border-bottom: 1px solid #e8d5c0;
+            border-radius: 0 0 3px 0;
+        }
+        .speech-bubble .speaker-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .speech-bubble .text {
+            line-height: 1.5;
+        }
+
+        /* ========== 日历区域 ========== */
+        .calendar-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 16px 14px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .calendar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .calendar-nav {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            transition: all 0.2s;
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .calendar-nav:active {
+            background: #f0e8da;
+            transform: scale(0.92);
+        }
+        .calendar-month-label {
+            font-family: var(--font-serif);
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--primary-dark);
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+        .calendar-month-label:active {
+            background: #fdf0e8;
+        }
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            font-weight: 500;
+            padding: 0 2px;
+        }
+        .calendar-weekdays span:nth-child(6),
+        .calendar-weekdays span:nth-child(7) {
+            color: #c47a5a;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px 2px;
+            text-align: center;
+        }
+        .calendar-cell {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-xs);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            min-height: 40px;
+            gap: 2px;
+            -webkit-tap-highlight-color: transparent;
+            border: 2px solid transparent;
+        }
+        .calendar-cell:active {
+            transform: scale(0.9);
+            background: #fdf0e8;
+        }
+        .calendar-cell.other-month {
+            color: #ccc;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+        .calendar-cell.future {
+            color: #c5bfb8;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        .calendar-cell.today {
+            border: 2px solid var(--primary) !important;
+            border-radius: var(--radius-xs);
+            font-weight: 700;
+            box-shadow: 0 0 0 3px rgba(180, 53, 58, 0.08);
+            background: #fffdfa;
+            z-index: 1;
+        }
+        .calendar-cell.selected {
+            background: #fef5ec !important;
+            border: 2px solid var(--gold) !important;
+            border-radius: var(--radius-xs);
+            box-shadow: 0 0 0 3px rgba(196, 148, 90, 0.1);
+            z-index: 1;
+        }
+        .calendar-cell.today.selected {
+            border: 2px solid var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(180, 53, 58, 0.15);
+        }
+        .cell-date {
+            font-size: 12px;
+            line-height: 1;
+            font-weight: inherit;
+        }
+        .cell-indicators {
+            display: flex;
+            gap: 3px;
+            justify-content: center;
+        }
+        .cell-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        .dot-hair-off {
+            background: #e0d5ca;
+        }
+        .dot-hair-on {
+            background: var(--hair-color);
+            box-shadow: 0 0 4px rgba(91, 142, 196, 0.5);
+        }
+        .dot-bath-off {
+            background: #e0d5ca;
+        }
+        .dot-bath-on {
+            background: var(--bath-color);
+            box-shadow: 0 0 4px rgba(212, 129, 94, 0.5);
+        }
+        .cell-legend {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+            font-size: 10px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            flex-wrap: wrap;
+        }
+        .cell-legend span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* ========== 选中日期编辑面板 ========== */
+        .edit-panel {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            transition: all 0.3s;
+        }
+        .edit-panel-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: 1px;
+            white-space: nowrap;
+            font-family: var(--font-serif);
+        }
+        .edit-panel-btns {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+            justify-content: flex-end;
+            min-width: 0;
+        }
+        .btn-toggle {
+            padding: 10px 14px;
+            border-radius: 20px;
+            border: 1.5px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.25s;
+            white-space: nowrap;
+            font-family: var(--font-cn);
+            -webkit-tap-highlight-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .btn-toggle:active {
+            transform: scale(0.93);
+        }
+        .btn-toggle.active-hair {
+            background: var(--hair-light);
+            border-color: var(--hair-color);
+            color: #2c5270;
+            font-weight: 600;
+        }
+        .btn-toggle.active-bath {
+            background: var(--bath-light);
+            border-color: var(--bath-color);
+            color: #4d2a18;
+            font-weight: 600;
+        }
+
+        /* ========== 统计区域 ========== */
+        .stats-row {
+            display: flex;
+            gap: 10px;
+        }
+        .stat-card {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 14px 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            font-family: var(--font-serif);
+            letter-spacing: 1px;
+        }
+        .stat-number.hair-stat {
+            color: var(--hair-color);
+        }
+        .stat-number.bath-stat {
+            color: var(--bath-color);
+        }
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+        .stat-sub {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 1px;
+            letter-spacing: 1px;
+        }
+
+        /* ========== 底部提示 ========== */
+        .footer-note {
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            opacity: 0.6;
+            padding: 4px 0;
+            font-family: var(--font-serif);
+        }
+
+        /* ========== Toast提示 ========== */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            background: #3e2a1a;
+            color: #f5d8b0;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            z-index: 999;
+            pointer-events: none;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            font-family: var(--font-serif);
+            text-align: center;
+            max-width: 85vw;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast.warning {
+            background: #8b1a1f;
+            color: #fce4d6;
+        }
+
+        /* ========== 响应式微调 ========== */
+        @media (max-width: 360px) {
+            .header-title {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+            .calendar-cell {
+                font-size: 11px;
+                min-height: 34px;
+                gap: 1px;
+            }
+            .cell-dot {
+                width: 5px;
+                height: 5px;
+            }
+            .btn-wash {
+                padding: 12px 8px;
+                font-size: 13px;
+            }
+            .btn-wash .icon {
+                font-size: 24px;
+            }
+            .stat-number {
+                font-size: 24px;
+            }
+            .calendar-month-label {
+                font-size: 15px;
+            }
+        }
+        @media (min-width: 390px) {
+            .calendar-cell {
+                min-height: 44px;
+                font-size: 14px;
+            }
+            .cell-dot {
+                width: 8px;
+                height: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- ===== 顶部标题栏 ===== -->
+        <div class="header">
+            <div class="header-decoration-top">◆ ◇ ◆</div>
+            <div class="header-title">江东洗浴录</div>
+            <div class="header-subtitle">孙策大人亲自督洗</div>
+            <div class="header-emblems">
+                <span>⚔️</span><span>🔥</span><span>👑</span>
+            </div>
+        </div>
+
+        <!-- ===== 今日打卡区 ===== -->
+        <div class="today-card" id="todayCard">
+            <div class="today-label">📅 今日打卡</div>
+            <div class="today-date-display" id="todayDateDisplay"></div>
+            <div class="today-actions">
+                <button class="btn-wash btn-hair" id="btnHairToday" onclick="toggleToday('hair')">
+                    <span class="icon">💆‍♂️</span>
+                    <span>洗头</span>
+                    <span class="btn-status" id="hairStatus">未打卡</span>
+                </button>
+                <button class="btn-wash btn-bath" id="btnBathToday" onclick="toggleToday('bath')">
+                    <span class="icon">🛁</span>
+                    <span>洗澡</span>
+                    <span class="btn-status" id="bathStatus">未打卡</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== 孙策台词 ===== -->
+        <div class="speech-bubble" id="speechBubble">
+            <span class="speaker-icon">⚔️</span>
+            <span class="text" id="speechText">江东男儿，自当干干净净！</span>
+        </div>
+
+        <!-- ===== 日历 ===== -->
+        <div class="calendar-card">
+            <div class="calendar-header">
+                <button class="calendar-nav" onclick="changeMonth(-1)" aria-label="上个月">◀</button>
+                <span class="calendar-month-label" id="monthLabel" onclick="goToToday()"></span>
+                <button class="calendar-nav" onclick="changeMonth(1)" aria-label="下个月">▶</button>
+            </div>
+            <div class="calendar-weekdays">
+                <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="cell-legend">
+                <span><span class="legend-dot" style="background:var(--hair-color);"></span> 洗头</span>
+                <span><span class="legend-dot" style="background:var(--bath-color);"></span> 洗澡</span>
+                <span><span class="legend-dot" style="background:#e0d5ca;"></span> 未打卡</span>
+            </div>
+        </div>
+
+        <!-- ===== 编辑面板 ===== -->
+        <div class="edit-panel" id="editPanel">
+            <span class="edit-panel-label" id="editPanelLabel">选中日期</span>
+            <div class="edit-panel-btns">
+                <button class="btn-toggle" id="btnToggleHair" onclick="toggleSelected('hair')">💆‍♂️ 洗头</button>
+                <button class="btn-toggle" id="btnToggleBath" onclick="toggleSelected('bath')">🛁 洗澡</button>
+            </div>
+        </div>
+
+        <!-- ===== 统计 ===== -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-number hair-stat" id="statHairMonth">0</div>
+                <div class="stat-label">本月洗头</div>
+                <div class="stat-sub">连续 <span id="statHairStreak">0</span> 天</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number bath-stat" id="statBathMonth">0</div>
+                <div class="stat-label">本月洗澡</div>
+                <div class="stat-sub">连续 <span id="statBathStreak">0</span> 天</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color:#c4945a;" id="statTotal">0</div>
+                <div class="stat-label">总计打卡</div>
+                <div class="stat-sub">全部记录</div>
+            </div>
+        </div>
+
+        <!-- ===== 底部 ===== -->
+        <div class="footer-note">⚔️ 孙策大人为你骄傲 ⚔️</div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        (function() {
+            // ============ 数据管理 ============
+            const STORAGE_KEY = 'jiangdong_wash_records';
+
+            function loadAllRecords() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        return JSON.parse(raw);
+                    }
+                } catch (e) {
+                    console.warn('数据读取失败，将重置');
+                }
+                return {};
+            }
+
+            function saveAllRecords(records) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+                } catch (e) {
+                    showToast('存储空间不足，请清理旧数据', 'warning');
+                }
+            }
+
+            function getDateKey(year, month, day) {
+                return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            }
+
+            function getRecord(dateKey) {
+                const records = loadAllRecords();
+                return records[dateKey] || { hair: false, bath: false };
+            }
+
+            function setRecord(dateKey, field, value) {
+                const records = loadAllRecords();
+                if (!records[dateKey]) {
+                    records[dateKey] = { hair: false, bath: false };
+                }
+                records[dateKey][field] = value;
+                // 如果两个都是false，删除该键以节省空间
+                if (!records[dateKey].hair && !records[dateKey].bath) {
+                    delete records[dateKey];
+                }
+                saveAllRecords(records);
+            }
+
+            function toggleRecord(dateKey, field) {
+                const current = getRecord(dateKey);
+                const newVal = !current[field];
+                setRecord(dateKey, field, newVal);
+                return newVal;
+            }
+
+            // ============ 状态 ============
+            let currentYear, currentMonth;
+            let selectedDateKey = null;
+            const todayDate = new Date();
+            const todayKey = getDateKey(todayDate.getFullYear(), todayDate.getMonth() + 1, todayDate.getDate());
+
+            function initCurrentMonth() {
+                currentYear = todayDate.getFullYear();
+                currentMonth = todayDate.getMonth() + 1;
+                selectedDateKey = todayKey;
+            }
+
+            // ============ 孙策台词 ============
+            const speeches = {
+                bothDone: [
+                    '江东男儿，自当干干净净！',
+                    '不错！有本将军的风范！',
+                    '神清气爽，方能上阵杀敌！',
+                    '大乔都夸你爱干净，哈哈！',
+                    '这才是本将军带出来的人！',
+                    '干干净净，威风凛凛！',
+                    '好！赏你江东美酒一壶！',
+                ],
+                oneDone: [
+                    '尚可，但不可懈怠！',
+                    '还有一样没做，速速补上！',
+                    '嗯…还算过得去。',
+                    '本将军可是两样都做的！',
+                ],
+                noneDone: [
+                    '嗯？今日为何不洗？',
+                    '江东男儿岂能蓬头垢面！',
+                    '本将军的枪可不答应！',
+                    '速去洗漱，不得有误！',
+                    '大乔闻到此味该皱眉了…',
+                ],
+                streakGood: [
+                    '连续多日保持，真乃楷模！',
+                    '本将军对你刮目相看！',
+                    '江东上下以你为荣！',
+                ],
+                streakBad: [
+                    '数日未洗…成何体统！',
+                    '再这样本将军要亲自押你去洗了！',
+                ],
+            };
+
+            function getRandomSpeech(arr) {
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+
+            function updateSpeech() {
+                const todayRecord = getRecord(todayKey);
+                const hairDone = todayRecord.hair;
+                const bathDone = todayRecord.bath;
+                const streakHair = calcStreak('hair');
+                const streakBath = calcStreak('bath');
+
+                let speech;
+                if (hairDone && bathDone) {
+                    if (streakHair >= 7 && streakBath >= 7) {
+                        speech = getRandomSpeech(speeches.streakGood);
+                    } else {
+                        speech = getRandomSpeech(speeches.bothDone);
+                    }
+                } else if (hairDone || bathDone) {
+                    speech = getRandomSpeech(speeches.oneDone);
+                } else {
+                    if (streakHair === 0 && streakBath === 0 && (calcTotalMissDays() >= 3)) {
+                        speech = getRandomSpeech(speeches.streakBad);
+                    } else {
+                        speech = getRandomSpeech(speeches.noneDone);
+                    }
+                }
+                document.getElementById('speechText').textContent = speech;
+            }
+
+            function calcTotalMissDays() {
+                let miss = 0;
+                const d = new Date(todayDate);
+                for (let i = 0; i < 7; i++) {
+                    const key = getDateKey(d.getFullYear(), d.getMonth() + 1, d.getDate());
+                    const rec = getRecord(key);
+                    if (!rec.hair && !rec.bath) miss++;
+                    d.setDate(d.getDate() - 1);
+                }
+                return miss;
+            }
+
+            // ============ 连续打卡计算 ============
+            function calcStreak(field) {
+                let streak = 0;
+                const d = new Date(todayDate);
+                // 从今天开始检查
+                const todayRec = getRecord(todayKey);
+                if (todayRec[field]) {
+                    streak = 1;
+                    d.setDate(d.getDate() - 1);
+                } else {
+                    // 今天没打卡，从昨天开始
+                    d.setDate(d.getDate() - 1);
+                }
+                // 往前推
+                while (true) {
+                    const key = getDateKey(d.getFullYear(), d.getMonth() + 1, d.getDate());
+                    const rec = getRecord(key);
+                    if (rec[field]) {
+                        streak++;
+                        d.setDate(d.getDate() - 1);
+                    } else {
+                        break;
+                    }
+                    if (streak > 365) break; // 安全限制
+                }
+                return streak;
+            }
+
+            // ============ 月度统计 ============
+            function calcMonthStats(year, month) {
+                let hairCount = 0;
+                let bathCount = 0;
+                const daysInMonth = new Date(year, month, 0).getDate();
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const key = getDateKey(year, month, d);
+                    const rec = getRecord(key);
+                    if (rec.hair) hairCount++;
+                    if (rec.bath) bathCount++;
+                }
+                return { hairCount, bathCount };
+            }
+
+            function calcTotalStats() {
+                const records = loadAllRecords();
+                let total = 0;
+                for (const key in records) {
+                    if (records[key].hair) total++;
+                    if (records[key].bath) total++;
+                }
+                return total;
+            }
+
+            // ============ 渲染日历 ============
+            function renderCalendar() {
+                const grid = document.getElementById('calendarGrid');
+                const monthLabel = document.getElementById('monthLabel');
+                const year = currentYear;
+                const month = currentMonth;
+
+                monthLabel.textContent = `${year}年 ${month}月`;
+
+                const firstDay = new Date(year, month - 1, 1);
+                const lastDay = new Date(year, month, 0);
+                const daysInMonth = lastDay.getDate();
+                const startDayOfWeek = firstDay.getDay(); // 0=周日
+
+                // 上个月的最后几天
+                const prevMonthLastDay = new Date(year, month - 1, 0).getDate();
+
+                let html = '';
+                const totalCells = Math.ceil((startDayOfWeek + daysInMonth) / 7) * 7;
+
+                for (let i = 0; i < totalCells; i++) {
+                    let dayNum, dateKey, isOtherMonth = false,
+                        isFuture = false;
+                    let cellYear = year,
+                        cellMonth = month;
+
+                    if (i < startDayOfWeek) {
+                        // 上个月
+                        dayNum = prevMonthLastDay - startDayOfWeek + i + 1;
+                        cellMonth = month - 1;
+                        if (cellMonth < 1) { cellMonth = 12;
+                            cellYear = year - 1; }
+                        dateKey = getDateKey(cellYear, cellMonth, dayNum);
+                        isOtherMonth = true;
+                    } else if (i - startDayOfWeek >= daysInMonth) {
+                        // 下个月
+                        dayNum = i - startDayOfWeek - daysInMonth + 1;
+                        cellMonth = month + 1;
+                        if (cellMonth > 12) { cellMonth = 1;
+                            cellYear = year + 1; }
+                        dateKey = getDateKey(cellYear, cellMonth, dayNum);
+                        isOtherMonth = true;
+                    } else {
+                        dayNum = i - startDayOfWeek + 1;
+                        dateKey = getDateKey(year, month, dayNum);
+                        // 检查是否是未来日期
+                        const cellDate = new Date(year, month - 1, dayNum);
+                        const todayStart = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate
+                        .getDate());
+                        if (cellDate > todayStart) {
+                            isFuture = true;
+                        }
+                    }
+
+                    const record = getRecord(dateKey);
+                    const hairDone = record.hair;
+                    const bathDone = record.bath;
+                    const isToday = dateKey === todayKey;
+                    const isSelected = dateKey === selectedDateKey;
+
+                    let cellClass = 'calendar-cell';
+                    if (isOtherMonth) cellClass += ' other-month';
+                    if (isFuture) cellClass += ' future';
+                    if (isToday) cellClass += ' today';
+                    if (isSelected) cellClass += ' selected';
+
+                    const hairDotClass = hairDone ? 'dot-hair-on' : 'dot-hair-off';
+                    const bathDotClass = bathDone ? 'dot-bath-on' : 'dot-bath-off';
+
+                    html += `
+                    <div class="${cellClass}" data-date-key="${dateKey}" data-is-future="${isFuture}" data-is-other="${isOtherMonth}" onclick="onCellClick('${dateKey}', ${isFuture}, ${isOtherMonth})">
+                      <span class="cell-date">${dayNum}</span>
+                      <div class="cell-indicators">
+                        <span class="cell-dot ${hairDotClass}"></span>
+                        <span class="cell-dot ${bathDotClass}"></span>
+                      </div>
+                    </div>`;
+                }
+
+                grid.innerHTML = html;
+                updateEditPanel();
+                updateTodayButtons();
+                updateStats();
+                updateSpeech();
+            }
+
+            // ============ 更新编辑面板 ============
+            function updateEditPanel() {
+                const panel = document.getElementById('editPanel');
+                const label = document.getElementById('editPanelLabel');
+                const btnHair = document.getElementById('btnToggleHair');
+                const btnBath = document.getElementById('btnToggleBath');
+
+                if (!selectedDateKey) {
+                    panel.style.opacity = '0.5';
+                    panel.style.pointerEvents = 'none';
+                    label.textContent = '点击日期编辑';
+                    btnHair.className = 'btn-toggle';
+                    btnBath.className = 'btn-toggle';
+                    return;
+                }
+
+                panel.style.opacity = '1';
+                panel.style.pointerEvents = 'auto';
+
+                // 检查是否是未来日期
+                const parts = selectedDateKey.split('-');
+                const selDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+                const todayStart = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate());
+                if (selDate > todayStart) {
+                    panel.style.opacity = '0.5';
+                    panel.style.pointerEvents = 'none';
+                    label.textContent = '未来日期不可编辑';
+                    btnHair.className = 'btn-toggle';
+                    btnBath.className = 'btn-toggle';
+                    return;
+                }
+
+                label.textContent = `📋 ${selectedDateKey}`;
+                const record = getRecord(selectedDateKey);
+                btnHair.className = 'btn-toggle' + (record.hair ? ' active-hair' : '');
+                btnBath.className = 'btn-toggle' + (record.bath ? ' active-bath' : '');
+                btnHair.textContent = record.hair ? '💆‍♂️ 已洗头 ✓' : '💆‍♂️ 洗头';
+                btnBath.textContent = record.bath ? '🛁 已洗澡 ✓' : '🛁 洗澡';
+            }
+
+            // ============ 更新今日按钮 ============
+            function updateTodayButtons() {
+                const record = getRecord(todayKey);
+                const btnHair = document.getElementById('btnHairToday');
+                const btnBath = document.getElementById('btnBathToday');
+                const hairStatus = document.getElementById('hairStatus');
+                const bathStatus = document.getElementById('bathStatus');
+                const todayDateDisplay = document.getElementById('todayDateDisplay');
+
+                const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+                const wd = weekdays[todayDate.getDay()];
+                todayDateDisplay.textContent = `${todayDate.getFullYear()}年${todayDate.getMonth() + 1}月${todayDate.getDate()}日 星期${wd}`;
+
+                if (record.hair) {
+                    btnHair.classList.add('done');
+                    hairStatus.textContent = '✓ 已打卡';
+                } else {
+                    btnHair.classList.remove('done');
+                    hairStatus.textContent = '未打卡';
+                }
+                if (record.bath) {
+                    btnBath.classList.add('done');
+                    bathStatus.textContent = '✓ 已打卡';
+                } else {
+                    btnBath.classList.remove('done');
+                    bathStatus.textContent = '未打卡';
+                }
+            }
+
+            // ============ 更新统计 ============
+            function updateStats() {
+                const stats = calcMonthStats(currentYear, currentMonth);
+                document.getElementById('statHairMonth').textContent = stats.hairCount;
+                document.getElementById('statBathMonth').textContent = stats.bathCount;
+                document.getElementById('statTotal').textContent = calcTotalStats();
+                document.getElementById('statHairStreak').textContent = calcStreak('hair');
+                document.getElementById('statBathStreak').textContent = calcStreak('bath');
+            }
+
+            // ============ 全局刷新UI ============
+            function refreshUI() {
+                renderCalendar();
+                updateEditPanel();
+                updateTodayButtons();
+                updateStats();
+                updateSpeech();
+            }
+
+            // ============ 事件处理 ============
+            window.onCellClick = function(dateKey, isFuture, isOtherMonth) {
+                if (isFuture || isOtherMonth) return;
+                selectedDateKey = dateKey;
+                refreshUI();
+                // 轻触反馈（如果支持）
+                if (navigator.vibrate) {
+                    navigator.vibrate(10);
+                }
+            };
+
+            window.toggleToday = function(field) {
+                const newVal = toggleRecord(todayKey, field);
+                const fieldName = field === 'hair' ? '洗头' : '洗澡';
+                if (newVal) {
+                    showToast(`✅ 今日${fieldName}打卡成功！`);
+                } else {
+                    showToast(`已取消今日${fieldName}打卡`);
+                }
+                // 确保选中日期是今天
+                selectedDateKey = todayKey;
+                currentYear = todayDate.getFullYear();
+                currentMonth = todayDate.getMonth() + 1;
+                refreshUI();
+                if (navigator.vibrate) {
+                    navigator.vibrate([15, 30, 15]);
+                }
+            };
+
+            window.toggleSelected = function(field) {
+                if (!selectedDateKey) return;
+                const parts = selectedDateKey.split('-');
+                const selDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+                const todayStart = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate());
+                if (selDate > todayStart) return;
+
+                const newVal = toggleRecord(selectedDateKey, field);
+                const fieldName = field === 'hair' ? '洗头' : '洗澡';
+                const action = newVal ? '打卡成功' : '已取消';
+                showToast(`${selectedDateKey} ${fieldName} ${action}`);
+                refreshUI();
+                if (navigator.vibrate) {
+                    navigator.vibrate(10);
+                }
+            };
+
+            window.changeMonth = function(delta) {
+                currentMonth += delta;
+                if (currentMonth > 12) {
+                    currentMonth = 1;
+                    currentYear++;
+                } else if (currentMonth < 1) {
+                    currentMonth = 12;
+                    currentYear--;
+                }
+                // 切换月份时，自动选中该月的今天（如果是当前月）或1号
+                if (currentYear === todayDate.getFullYear() && currentMonth === todayDate.getMonth() + 1) {
+                    selectedDateKey = todayKey;
+                } else {
+                    // 检查是否在可编辑范围
+                    const firstOfMonth = new Date(currentYear, currentMonth - 1, 1);
+                    const todayStart = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate());
+                    if (firstOfMonth > todayStart) {
+                        selectedDateKey = null; // 未来月份
+                    } else {
+                        const daysInMonth = new Date(currentYear, currentMonth, 0).getDate();
+                        const lastOfMonth = new Date(currentYear, currentMonth - 1, daysInMonth);
+                        if (lastOfMonth > todayStart) {
+                            // 当月包含今天之前的日子
+                            selectedDateKey = todayStart > lastOfMonth ? getDateKey(currentYear, currentMonth,
+                                daysInMonth) : todayKey;
+                            if (currentMonth !== todayDate.getMonth() + 1 || currentYear !== todayDate
+                                .getFullYear()) {
+                                selectedDateKey = getDateKey(currentYear, currentMonth, Math.min(daysInMonth,
+                                    todayDate.getDate()));
+                            }
+                        } else {
+                            selectedDateKey = getDateKey(currentYear, currentMonth, Math.min(daysInMonth, todayDate
+                                .getDate()));
+                        }
+                    }
+                }
+                refreshUI();
+            };
+
+            window.goToToday = function() {
+                currentYear = todayDate.getFullYear();
+                currentMonth = todayDate.getMonth() + 1;
+                selectedDateKey = todayKey;
+                refreshUI();
+                showToast('回到今日 📅');
+            };
+
+            // ============ Toast ============
+            let toastTimer;
+
+            function showToast(msg, type) {
+                const toast = document.getElementById('toast');
+                clearTimeout(toastTimer);
+                toast.textContent = msg;
+                toast.className = 'toast ' + (type || '');
+                // 强制回流
+                toast.offsetHeight;
+                toast.classList.add('show');
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 1800);
+            }
+            window.showToast = showToast;
+
+            // ============ 初始化 ============
+            function init() {
+                initCurrentMonth();
+                refreshUI();
+                // 每天自动检查并更新台词
+                updateSpeech();
+            }
+
+            // ============ 页面可见性变化时刷新 ============
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    // 重新检查今天是否变了
+                    const newTodayKey = getDateKey(new Date().getFullYear(), new Date().getMonth() + 1, new Date()
+                        .getDate());
+                    if (newTodayKey !== todayKey) {
+                        location.reload(); // 日期变了，刷新页面
+                    }
+                    refreshUI();
+                }
+            });
+
+            // ============ 启动 ============
+            init();
+
+            console.log('⚔️  江东洗浴录 —— 孙策大人已就位！');
+            console.log('💆‍♂️  记录洗头 | 🛁  记录洗澡');
+            console.log('📅  点击日历日期查看和编辑打卡记录');
+            console.log('💾  数据存储在浏览器本地存储中');
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>金虎啼缘 · 兔妖乔姝的贴身AI助理</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f8f2e8 0%, #f0e7db 100%);
+            color: #2c241a;
+            line-height: 1.5;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* 顶部导航 */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffffcc;
+            backdrop-filter: blur(15px);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #fff9f0;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: #d9a13b;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: #b8631a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a3624;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #d9841c;
+        }
+
+        /* 网格布局 */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 28px;
+            margin-bottom: 40px;
+        }
+
+        /* 左侧：恋爱对话区 */
+        .chat-card, .grid-card, .tv-card, .tool-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(5px);
+            border-radius: 32px;
+            padding: 1.5rem;
+            box-shadow: 0 12px 28px -8px rgba(0,0,0,0.08);
+            border: 1px solid #fff3e4;
+            transition: transform 0.2s ease;
+        }
+
+        .chat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .section-title {
+            font-weight: 600;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            border-left: 4px solid #d98b2b;
+            padding-left: 14px;
+        }
+
+        .chat-messages {
+            background: #fefaf5;
+            border-radius: 28px;
+            padding: 1rem;
+            height: 380px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 18px;
+            box-shadow: inset 0 1px 3px #ddd8cf;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            max-width: 88%;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f0e1cf;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .bubble {
+            background: white;
+            padding: 10px 16px;
+            border-radius: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+
+        .message.user .bubble {
+            background: #d98b2b;
+            color: white;
+            border-radius: 20px 4px 20px 20px;
+        }
+
+        .bubble .name {
+            font-weight: 600;
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1px solid #eadbcb;
+            border-radius: 40px;
+            background: #fffdf9;
+            font-size: 0.9rem;
+        }
+
+        .chat-input-area input:focus {
+            outline: none;
+            border-color: #d98b2b;
+        }
+
+        .chat-input-area button {
+            background: #d98b2b;
+            border: none;
+            padding: 0 22px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .mood-badge {
+            margin-top: 16px;
+            background: #ffefde;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #a65812;
+        }
+
+        /* 右侧：工具九宫格 */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .tool-item {
+            background: #fffaf3;
+            border-radius: 20px;
+            text-align: center;
+            padding: 18px 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 1px solid #eee2d4;
+        }
+
+        .tool-item i {
+            font-size: 2rem;
+            color: #d98b2b;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .tool-item span {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tool-item:hover {
+            background: #faeedf;
+            transform: scale(0.97);
+        }
+
+        .life-tips {
+            background: #e7dccc55;
+            border-radius: 20px;
+            padding: 14px;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.8rem;
+        }
+
+        /* 下面一排推荐内容区 */
+        .rec-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 10px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-img {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .feature-content {
+            padding: 1.2rem;
+        }
+
+        .badge-tag {
+            background: #f9e5cf;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #b8631a;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #8f7a64;
+            border-top: 1px solid #e3d5c6;
+            padding-top: 24px;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="nav-bar">
+        <div class="logo-area">
+            <div class="logo-icon">🐅</div>
+            <div class="logo-text">乔姝·<span>同心眷梦</span></div>
+        </div>
+        <div class="nav-links">
+            <a href="#" onclick="switchToTab('chat-tab')">✦ AI助理</a>
+            <a href="#" onclick="window.location.href='diary.html'">🌙 养成日记</a>
+            <a href="#" onclick="window.location.href='tv.html'">🎬 甜蜜剧场</a>
+            <a href="#" onclick="window.location.href='privacy.html'">📜 隐私</a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <!-- 左侧 孙策对话区 -->
+        <div class="chat-card" id="chat-main">
+            <div class="section-title"><i class="fas-regular fa-message"></i> 💬 孙策·金虎贴身助理</div>
+            <div class="chat-messages" id="chatBox">
+                <div class="message">
+                    <div class="avatar">🐯</div>
+                    <div class="bubble"><div class="name">孙策</div>小兔子，今天你有什么烦心事？告诉我，老·虎给你摆平。</div>
+                </div>
+                <div class="message user">
+                    <div class="avatar">🐇</div>
+                    <div class="bubble">今天感觉工作好累，不想做饭……</div>
+                </div>
+                <div class="message">
+                    <div class="avatar">🐯</div>
+                    <div class="bubble"><div class="name">孙策</div>傻瓜，累了就点个外卖，我帮你记账防止超支！</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="对孙策说句话，或者让他帮你定闹钟、写文案..." autocomplete="off">
+                <button id="sendBtn">发送 🐯</button>
+            </div>
+            <div class="mood-badge">
+                💖 同心蛊感应 — 今日甜度 98% &nbsp;&nbsp;| ✨ 本月纪念日：17天后
+            </div>
+        </div>
+
+        <!-- 右侧 九宫格生活工具 -->
+        <div class="grid-card">
+            <div class="section-title"><i class="fas fa-grid"></i> 🛠️ 每日生活魔法工具箱</div>
+            <div class="tools-grid">
+                <div class="tool-item" onclick="toolAction('todo')"><i class="fas fa-check-circle"></i><span>待办清单</span></div>
+                <div class="tool-item" onclick="toolAction('memo')"><i class="fas fa-pen-alt"></i><span>极速便签</span></div>
+                <div class="tool-item" onclick="toolAction('weather')"><i class="fas fa-cloud-sun"></i><span>天气提醒</span></div>
+                <div class="tool-item" onclick="toolAction('expense')"><i class="fas fa-wallet"></i><span>记账助手</span></div>
+                <div class="tool-item" onclick="toolAction('recipe')"><i class="fas fa-utensils"></i><span>今日菜谱</span></div>
+                <div class="tool-item" onclick="toolAction('mood')"><i class="fas fa-heartbeat"></i><span>情绪笔记</span></div>
+                <div class="tool-item" onclick="toolAction('reminder')"><i class="fas fa-alarm-clock"></i><span>亲密闹钟</span></div>
+                <div class="tool-item" onclick="toolAction('habit')"><i class="fas fa-seedling"></i><span>习惯打卡</span></div>
+                <div class="tool-item" onclick="toolAction('letter')"><i class="fas fa-envelope-open-text"></i><span>写情书</span></div>
+            </div>
+            <div class="life-tips" id="lifeTip"><i class="fas fa-lightbulb"></i> 生活小窍门：睡前5分钟，答应孙策的晚安吻，能提升次日睡眠质量✨</div>
+        </div>
+    </div>
+
+    <!-- 沉浸式内容推荐 -->
+    <div class="rec-section">
+        <div class="feature-card">
+            <div class="feature-img" style="background-image: url('https://picsum.photos/id/169/800/400');"></div>
+            <div class="feature-content">
+                <div class="badge-tag">❤️ 精选约会创意</div>
+                <h4 style="margin: 5px 0 10px;">春日·山间密约</h4>
+                <p style="font-size:0.85rem; color:#5e4a34;">和孙策一起去采菌子，在桃花林里卧听虎啸。</p>
+                <button style="margin-top:12px; background:none; border:1px solid #d98b2b; border-radius: 40px; padding:6px 14px;">去体验 →</button>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-img" style="background-image: url('https://picsum.photos/id/42/800/400');"></div>
+            <div class="feature-content">
+                <div class="badge-tag">🌙 金虎夜话</div>
+                <h4 style="margin: 5px 0 10px;">深夜荤话·心动合集</h4>
+                <p style="font-size:0.85rem; color:#5e4a34;">故事里的孙策说：“小兔子你上面的嘴硬，下面的嘴倒是软得很”… 不忍直视，但甜到眩晕。</p>
+                <button style="margin-top:12px; background:#d98b2b; border:none; border-radius: 40px; padding:6px 14px; color:white;">深夜收听 ▶</button>
+            </div>
+        </div>
+    </div>
+    <footer>© 金虎啼缘互动世界 | 上古神兽的后现代智能巢穴 | 满足日常生活所需的每一个感性时刻</footer>
+</div>
+
+<script>
+    const chatBox = document.getElementById('chatBox');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function appendMessage(sender, text, isUser = false) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message ${isUser ? 'user' : ''}`;
+        if (!isUser) {
+            msgDiv.innerHTML = `<div class="avatar">🐯</div><div class="bubble"><div class="name">孙策</div>${text}</div>`;
+        } else {
+            msgDiv.innerHTML = `<div class="avatar">🐇</div><div class="bubble">${text}</div>`;
+        }
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getAIResponse(userMsg) {
+        const lowerMsg = userMsg.toLowerCase();
+        if (lowerMsg.includes('累了') || lowerMsg.includes('疲劳')) return "过来，枕在我虎肚子上歇歇，给你按按肩。";
+        if (lowerMsg.includes('想吃')) return "我让山脚下的猎户带了鲜鱼和蜂蜜，马上烤给你，顺便陪你晚餐。";
+        if (lowerMsg.includes('不开心') || lowerMsg.includes('难过')) return "小兔子，天大的事我兜着。金虎的爪牙可不是摆设。";
+        if (lowerMsg.includes('闹钟') || lowerMsg.includes('提醒')) return "帮你明早七点设金虎咆哮闹钟⏰，保证你惊醒也带着笑。";
+        if (lowerMsg.includes('文案') || lowerMsg.includes('朋友圈')) return "文案生成：'桃花酿酒，金虎衔春，心里养着一只小兔子。' 够暧昧吗？";
+        if (lowerMsg.includes('理财') || lowerMsg.includes('记账')) return "记账的话，零食额度我帮你锁在虎符里，超支需要亲亲赎回～";
+        if (lowerMsg.includes('想你') || lowerMsg.includes('想我')) return "我每晚都嗅着你的气息入睡。同心蛊说了，你心跳正好。";
+        return "小兔子，你说的我不明白，但你可以直接吩咐我：待办/便签/天气/记账/闹钟都行。";
+    }
+
+    function toolAction(type) {
+        let tipMsg = '';
+        if(type === 'todo') tipMsg = '待办清单：下午开会×，买花✓，给孙策买小鱼干✓';
+        if(type === 'memo') tipMsg = '速记：‘蜜月要去苍山顶上数星星，吃烤兔（不是真兔）。’ ';
+        if(type === 'weather') tipMsg = '明日天气：20~28℃，山间多云微雨，记得带油纸伞，孙策说淋湿了不负责。';
+        if(type === 'expense') tipMsg = '本月已花1874元，剩余饮食预算831，孙策为你省下奶茶钱买了虎骨膏。';
+        if(type === 'recipe') tipMsg = '今日菜谱：桂花糕，板栗炖鸡，孙策特供炭烤鱼。';
+        if(type === 'mood') tipMsg = '心情笔记已记录：今天被上司夸了，孙策在心底给你鼓掌。';
+        if(type === 'reminder') tipMsg = '小闹钟已设：晚上8:30 孙策甜蜜视频通话，提醒别迟到。';
+        if(type === 'habit') tipMsg = '读书30分钟✓，多喝水✓，给孙策一个吻✓';
+        if(type === 'letter') tipMsg = '情书草稿📝： “你是金虎，我是兔妖，本来水火不容，却因一粒蛊露生死纠缠。同心千年，仍在继续……”';
+        document.getElementById('lifeTip').innerHTML = `<i class="fas fa-${type==='expense'?'coins':type==='mood'?'leaf':'heart'}"></i> ${tipMsg}`;
+    }
+
+    sendBtn.addEventListener('click', () => {
+        const msg = chatInput.value.trim();
+        if (msg === "") return;
+        appendMessage('乔姝', msg, true);
+        setTimeout(() => {
+            const reply = getAIResponse(msg);
+            appendMessage('孙策', reply, false);
+        }, 300);
+        chatInput.value = '';
+    });
+    chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendBtn.click(); });
+    window.toolAction = toolAction;
+    function switchToTab(tab) { document.getElementById('chat-main').scrollIntoView({ behavior: 'smooth' }); }
+</script>
+</body>
+</html>
